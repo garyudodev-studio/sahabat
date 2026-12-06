@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { HeartHandshake, ShieldCheck } from 'lucide-react'
+import { HeartHandshake } from 'lucide-react'
 
 interface PublicHeaderProps {
   variant?: 'navy' | 'light'
@@ -62,17 +62,6 @@ export function PublicHeader({ variant = 'navy' }: PublicHeaderProps) {
           >
             Tanya Jawab
           </a>
-          <Link
-            to="/admin"
-            className={
-              isNavy
-                ? 'inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors'
-                : 'inline-flex items-center gap-1.5 rounded-full bg-[#EAF1FA] px-4 py-2 text-xs font-semibold text-[#0B1E38] hover:bg-[#DCE7F7] transition-colors'
-            }
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Portal Staff
-          </Link>
         </nav>
       </div>
     </header>
