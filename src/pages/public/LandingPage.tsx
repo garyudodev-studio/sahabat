@@ -649,54 +649,52 @@ export function LandingPage() {
         </div>
       </main>
 
-      {/* Mobile Floating Pill Bottom Nav with active section indicator */}
+      {/* Mobile Floating Pill Bottom Nav with smooth expanding active pill */}
       <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 md:hidden">
         <div className="flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-white/95 p-1.5 shadow-xl backdrop-blur-md">
-          <a
-            href="#"
-            onClick={() => setActiveSection('home')}
-            className={cn(
-              'inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-all duration-200',
-              activeSection === 'home'
-                ? 'bg-[#0B1E38] px-4 py-2 text-white shadow-xs'
-                : 'p-2.5 text-[#64748B] hover:text-[#0B1E38]',
-            )}
-            aria-label="Beranda"
-          >
-            <Home className="h-4 w-4 shrink-0" />
-            {activeSection === 'home' && <span>Beranda</span>}
-          </a>
-          <a
-            href="#artikel"
-            onClick={() => setActiveSection('artikel')}
-            className={cn(
-              'inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-all duration-200',
-              activeSection === 'artikel'
-                ? 'bg-[#0B1E38] px-4 py-2 text-white shadow-xs'
-                : 'p-2.5 text-[#64748B] hover:text-[#0B1E38]',
-            )}
-            aria-label="Artikel"
-          >
-            <BookOpen className="h-4 w-4 shrink-0" />
-            {activeSection === 'artikel' && <span>Artikel</span>}
-          </a>
-          <a
-            href="#faq"
-            onClick={() => setActiveSection('faq')}
-            className={cn(
-              'inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-all duration-200',
-              activeSection === 'faq'
-                ? 'bg-[#0B1E38] px-4 py-2 text-white shadow-xs'
-                : 'p-2.5 text-[#64748B] hover:text-[#0B1E38]',
-            )}
-            aria-label="FAQ"
-          >
-            <HelpCircle className="h-4 w-4 shrink-0" />
-            {activeSection === 'faq' && <span>FAQ</span>}
-          </a>
+          {(
+            [
+              { id: 'home', href: '#', label: 'Beranda', icon: Home },
+              { id: 'artikel', href: '#artikel', label: 'Artikel', icon: BookOpen },
+              { id: 'faq', href: '#faq', label: 'FAQ', icon: HelpCircle },
+            ] as const
+          ).map((tab) => {
+            const Icon = tab.icon
+            const isActive = activeSection === tab.id
+            return (
+              <a
+                key={tab.id}
+                href={tab.href}
+                onClick={() => setActiveSection(tab.id)}
+                className={cn(
+                  'inline-flex items-center justify-center rounded-full py-2 text-xs font-semibold transition-all duration-300 ease-out',
+                  isActive
+                    ? 'bg-[#0B1E38] px-4 text-white shadow-sm'
+                    : 'bg-transparent px-3 text-[#64748B] hover:bg-[#EAF1FA]/60 hover:text-[#0B1E38]',
+                )}
+                aria-label={tab.label}
+              >
+                <Icon
+                  className={cn(
+                    'h-4 w-4 shrink-0 transition-transform duration-300 ease-out',
+                    isActive ? 'scale-100' : 'scale-95',
+                  )}
+                />
+                <span
+                  className={cn(
+                    'overflow-hidden whitespace-nowrap transition-all duration-300 ease-out',
+                    isActive ? 'ml-1.5 max-w-[72px] opacity-100' : 'ml-0 max-w-0 opacity-0',
+                  )}
+                >
+                  {tab.label}
+                </span>
+              </a>
+            )
+          })}
+
           <Link
             to="/admin"
-            className="inline-flex items-center justify-center rounded-full p-2.5 text-[#64748B] hover:text-[#0B1E38] transition-colors"
+            className="inline-flex items-center justify-center rounded-full px-3 py-2 text-[#64748B] hover:bg-[#EAF1FA]/60 hover:text-[#0B1E38] transition-colors duration-200"
             aria-label="Portal Staff"
           >
             <ShieldCheck className="h-4 w-4" />
